@@ -1,0 +1,20 @@
+version: '3.5'
+
+services:
+  yal:
+    image: timoreymann/yal:latest
+    container_name: yal
+    restart: unless-stopped
+    ports:
+      - "2024:2024"
+    volumes:
+      - ./config:/app/config
+      - ./icons:/app/icons
+      - ./images:/app/images
+    environment:
+      - YAL_PORT=2024
+      - YAL_PAGE_TITLE=Mi Hub de Enlaces
+      - YAL_CONFIG_FOLDER=/app/config
+      - YAL_IMAGES_FOLDER=/app/images
+      - YAL_LOGO=logo
+      - YAL_MASCOT=mascot
